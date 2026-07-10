@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="fr" class="fraunces_942a77e4-module__t5646a__variable instrument_sans_8857d01-module__sJEkuW__variable jetbrains_mono_a0f2aacb-module__4jAw6G__variable"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/jetaviva/_next/static/media/03bda585a99c6450-s.p.32sris142tqlb.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/jetaviva/_next/static/media/051742360c26797e-s.p.1bkzbscqrt8rl.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/jetaviva/_next/static/media/3c7c6164b2587822-s.p.16u3vygyjnhr0.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/jetaviva/_next/static/media/f06bf9da926bae75-s.p.2874ccu1_u7jf.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/jetaviva/_next/static/chunks/3t597sifnmh2k.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/jetaviva/_next/static/chunks/1jq4o6yq14o4c.js"/><script src="/jetaviva/_next/static/chunks/2ung_tl1yp3-7.js" async=""></script><script src="/jetaviva/_next/static/chunks/3rxl-jt3pdxgx.js" async=""></script><script src="/jetaviva/_next/static/chunks/turbopack-3q5wejflrhq5w.js" async=""></script><script src="/jetaviva/_next/static/chunks/158myu8e_yme3.js" async=""></script><script src="/jetaviva/_next/static/chunks/2gwkoiq6t93p_.js" async=""></script><meta name="next-size-adjust" content=""/><title>Jetaviva — Le ciel, à votre heure.</title><meta name="description" content="Affrètement privé sur mesure au départ de la Côte d&#x27;Azur et de Paris, vers l&#x27;Europe entière. Décollage 3 heures après votre appel."/><link rel="icon" href="/jetaviva/favicon.ico?favicon.2vob68tjqpejf.ico" sizes="256x256" type="image/x-icon"/><script src="/jetaviva/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><div class="jv-root"><style>
+  .jv-root {
+    --jv-ground: #0B0E13;
+    --jv-ink: #F4F2ED;
+    --jv-accent: #C9A96A;
+    --jv-secondary: #3E4C5E;
+    --jv-signal: #7FA8C9;
+    --jv-status: #5F9E75;
+    background: var(--jv-ground);
+    color: var(--jv-ink);
+    font-family: var(--font-body), -apple-system, sans-serif;
+    position: relative;
+    cursor: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .jv-root { cursor: auto; }
+  }
+
+  .jv-root ::selection {
+    background: var(--jv-accent);
+    color: var(--jv-ground);
+  }
+
+  .jv-root {
+    scrollbar-width: thin;
+    scrollbar-color: var(--jv-accent) var(--jv-ground);
+  }
+  .jv-root::-webkit-scrollbar { width: 10px; }
+  .jv-root::-webkit-scrollbar-track { background: var(--jv-ground); }
+  .jv-root::-webkit-scrollbar-thumb { background: rgba(201,169,106,0.5); border: 2px solid var(--jv-ground); border-radius: 0; }
+
+  .jv-eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--jv-accent);
+  }
+
+  .jv-h2 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0.6em 0 0;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .jv-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+  }
+  .jv-grain::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    filter: url(#jvGrainFilter);
+  }
+
+  .jv-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(244,242,237,0.08);
+    z-index: 70;
+  }
+  .jv-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--jv-accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .jv-cursor { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+  .jv-cursor-dot, .jv-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .jv-cursor-dot {
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    margin-top: -2.5px;
+    background: var(--jv-accent);
+  }
+  .jv-cursor-ring {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border: 1px solid rgba(201,169,106,0.5);
+  }
+
+  .jv-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: clamp(0.75rem, 1.4vw, 1.1rem) clamp(1.25rem, 3vw, 2.5rem);
+    transition: background-color 400ms cubic-bezier(0.33,1,0.68,1), border-color 400ms cubic-bezier(0.33,1,0.68,1), backdrop-filter 400ms;
+    border-bottom: 1px solid transparent;
+  }
+  .jv-nav.is-scrolled {
+    background: rgba(11,14,19,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom-color: rgba(244,242,237,0.1);
+  }
+  .jv-nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .jv-nav-mark {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    color: var(--jv-ink);
+  }
+  .jv-nav-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: rgba(244,242,237,0.6);
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .jv-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--jv-status);
+    box-shadow: 0 0 0 0 rgba(95,158,117,0.7);
+    animation: jvPipPulse 2.4s cubic-bezier(0.33,1,0.68,1) infinite;
+    flex-shrink: 0;
+  }
+  @keyframes jvPipPulse {
+    0% { box-shadow: 0 0 0 0 rgba(95,158,117,0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(95,158,117,0); }
+    100% { box-shadow: 0 0 0 0 rgba(95,158,117,0); }
+  }
+  .jv-nav-inner > .jv-magnetic { justify-self: end; }
+
+  @media (max-width: 640px) {
+    .jv-nav-status { display: none; }
+    .jv-nav-inner { grid-template-columns: 1fr auto; }
+  }
+
+  .jv-magnetic {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--jv-ground);
+    background: var(--jv-accent);
+    border: none;
+    padding: 0.7em 1.4em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 200ms ease-out;
+  }
+  .jv-magnetic:hover { filter: brightness(1.1); }
+  .jv-magnetic:focus-visible {
+    outline: 2px solid var(--jv-signal);
+    outline-offset: 2px;
+  }
+  .jv-magnetic--hero {
+    font-size: 0.8125rem;
+    padding: 1em 2em;
+  }
+  .jv-magnetic--request { margin-top: 2.5rem; }
+
+  .jv-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .jv-hero-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .jv-particles {
+    position: absolute;
+    inset: 0;
+  }
+  .jv-blueprint {
+    position: absolute;
+    right: -6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(64vw, 900px);
+    height: auto;
+    opacity: 0.85;
+  }
+  .jv-blueprint-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    fill: var(--jv-accent);
+  }
+  .jv-blueprint-label--dim { fill: rgba(201,169,106,0.55); }
+
+  .jv-hero-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgba(11,14,19,0.98) 32%, rgba(11,14,19,0.72) 56%, rgba(11,14,19,0.35) 100%);
+    z-index: 1;
+  }
+
+  .jv-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 clamp(1.25rem, 6vw, 6rem);
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .jv-hero-eyebrow {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 600ms cubic-bezier(0.16,1,0.3,1), transform 600ms cubic-bezier(0.16,1,0.3,1);
+  }
+  .jv-hero.is-in .jv-hero-eyebrow {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .jv-hero-title {
+    margin: 0.75rem 0 1.25rem;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(2.75rem, 8vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .jv-hero-line-wrap {
+    display: block;
+    overflow: hidden;
+  }
+  .jv-hero-line {
+    display: block;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(6%);
+    transition: clip-path 780ms cubic-bezier(0.16,1,0.3,1), transform 780ms cubic-bezier(0.16,1,0.3,1);
+  }
+  .jv-hero.is-in .jv-hero-line {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+
+  .jv-hero-sub {
+    font-family: var(--font-mono), monospace;
+    font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+    letter-spacing: 0.04em;
+    color: rgba(244,242,237,0.72);
+    margin: 0 0 2.25rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 600ms cubic-bezier(0.16,1,0.3,1) 320ms, transform 600ms cubic-bezier(0.16,1,0.3,1) 320ms;
+  }
+  .jv-hero.is-in .jv-hero-sub {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .jv-hero .jv-magnetic--hero {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 600ms cubic-bezier(0.16,1,0.3,1) 480ms, transform 600ms cubic-bezier(0.16,1,0.3,1) 480ms, filter 200ms ease-out;
+  }
+  .jv-hero.is-in .jv-magnetic--hero {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .jv-hero-scrolldown {
+    position: absolute;
+    bottom: clamp(1.5rem, 4vh, 3rem);
+    left: clamp(1.25rem, 6vw, 6rem);
+    z-index: 2;
+    width: 1px;
+    height: 46px;
+    background: rgba(244,242,237,0.18);
+    overflow: hidden;
+  }
+  .jv-hero-scrolldown span {
+    display: block;
+    width: 100%;
+    height: 40%;
+    background: var(--jv-accent);
+    animation: jvScrollDown 2.4s cubic-bezier(0.65,0,0.35,1) infinite;
+  }
+  @keyframes jvScrollDown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(250%); }
+  }
+
+  .jv-ticker {
+    border-top: 1px solid rgba(244,242,237,0.1);
+    border-bottom: 1px solid rgba(244,242,237,0.1);
+    overflow: hidden;
+    padding: 0.9rem 0;
+    background: var(--jv-ground);
+    position: relative;
+    z-index: 2;
+  }
+  .jv-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: jvTicker 42s linear infinite;
+  }
+  .jv-ticker:hover .jv-ticker-track { animation-play-state: paused; }
+  .jv-ticker-item {
+    font-family: var(--font-mono), monospace;
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    letter-spacing: 0.06em;
+    color: rgba(244,242,237,0.55);
+    white-space: nowrap;
+  }
+  @keyframes jvTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .jv-narrative {
+    position: relative;
+    height: 320vh;
+  }
+  .jv-narrative-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.25rem, 6vw, 6rem);
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .jv-narrative-eyebrow { margin-bottom: 1.5rem; }
+  .jv-narrative-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .jv-narrative-time {
+    font-family: var(--font-mono), monospace;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    color: var(--jv-accent);
+    letter-spacing: -0.02em;
+  }
+  .jv-narrative-label {
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    margin: 0.25rem 0 1.25rem;
+  }
+  .jv-narrative-copy {
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    line-height: 1.7;
+    color: rgba(244,242,237,0.78);
+    margin: 0 0 1.5rem;
+  }
+  .jv-narrative-meta {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--jv-signal);
+  }
+  .jv-narrative-svg { width: 100%; height: auto; }
+  .jv-narrative-svg-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    fill: rgba(244,242,237,0.55);
+  }
+  .jv-narrative-svg-label--dim { fill: rgba(201,169,106,0.6); }
+  .jv-narrative-index {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: clamp(2rem, 5vh, 3rem);
+  }
+  .jv-narrative-dot {
+    width: 22px;
+    height: 2px;
+    background: rgba(244,242,237,0.2);
+    transition: background 300ms ease-out;
+  }
+  .jv-narrative-dot.is-active { background: var(--jv-accent); }
+
+  @media (max-width: 860px) {
+    .jv-narrative { height: 340vh; }
+    .jv-narrative-grid { grid-template-columns: 1fr; }
+    .jv-narrative-visual { order: -1; }
+  }
+
+  .jv-section-head {
+    padding: clamp(4rem, 10vh, 7rem) clamp(1.25rem, 6vw, 6rem) 0;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .jv-section-head--light .jv-h2 { color: var(--jv-ink); }
+
+  .jv-fleet {
+    padding-bottom: clamp(4rem, 10vh, 7rem);
+    position: relative;
+    z-index: 2;
+    background: var(--jv-ground);
+  }
+  .jv-fleet-table {
+    max-width: 1500px;
+    margin: clamp(2.5rem, 6vh, 4rem) auto 0;
+    padding: 0 clamp(1.25rem, 6vw, 6rem);
+  }
+  .jv-fleet-header, .jv-fleet-row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 1fr 2fr 1.4fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.4rem 0;
+  }
+  .jv-fleet-header {
+    border-bottom: 1px solid rgba(244,242,237,0.16);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244,242,237,0.45);
+  }
+  .jv-fleet-row-wrap { border-bottom: 1px solid rgba(244,242,237,0.1); }
+  .jv-fleet-row {
+    position: relative;
+    transition: background 300ms ease-out;
+  }
+  .jv-fleet-row:hover { background: rgba(244,242,237,0.03); }
+  .jv-fleet-cell { font-size: 0.9375rem; color: rgba(244,242,237,0.85); }
+  .jv-fleet-cell--category {
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.6vw, 1.625rem);
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .jv-fleet-index {
+    font-family: var(--font-mono), monospace;
+    font-style: normal;
+    font-size: 0.6875rem;
+    color: var(--jv-accent);
+  }
+  .jv-fleet-cell--mission { color: rgba(244,242,237,0.65); }
+  .jv-fleet-cell--example {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    color: rgba(244,242,237,0.5);
+  }
+  .jv-fleet-image {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) translateX(12px);
+    width: 190px;
+    height: 120px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 380ms cubic-bezier(0.16,1,0.3,1), transform 380ms cubic-bezier(0.16,1,0.3,1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .jv-fleet-image.is-visible {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+  .jv-fleet-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media (max-width: 860px) {
+    .jv-fleet-header { display: none; }
+    .jv-fleet-row {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .jv-fleet-image { display: none; }
+  }
+
+  .jv-emptylegs {
+    background: var(--jv-secondary);
+    padding-bottom: clamp(3.5rem, 8vh, 5rem);
+    position: relative;
+    z-index: 2;
+  }
+  .jv-emptylegs-list {
+    max-width: 1500px;
+    margin: clamp(2.5rem, 6vh, 3.5rem) auto 0;
+    padding: 0 clamp(1.25rem, 6vw, 6rem);
+  }
+  .jv-emptylegs-row {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(244,242,237,0.18);
+    font-family: var(--font-mono), monospace;
+    flex-wrap: wrap;
+  }
+  .jv-emptylegs-route {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    letter-spacing: 0.04em;
+    color: var(--jv-ink);
+  }
+  .jv-emptylegs-date {
+    font-size: 0.8125rem;
+    color: rgba(244,242,237,0.68);
+  }
+  .jv-emptylegs-price {
+    font-size: 0.8125rem;
+    color: var(--jv-accent);
+    margin-left: auto;
+  }
+  .jv-emptylegs-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--jv-ink);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244,242,237,0.4);
+    transition: opacity 200ms ease-out;
+  }
+  .jv-emptylegs-cta:hover { opacity: 0.6; }
+
+  .jv-engagements {
+    background: var(--jv-ground);
+    padding: clamp(5rem, 12vh, 8rem) clamp(1.25rem, 6vw, 6rem);
+    position: relative;
+    z-index: 2;
+  }
+  .jv-engagements-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .jv-engagement { margin-top: clamp(2rem, 5vh, 3rem); }
+  .jv-engagement-label {
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    margin: 0 0 0.6rem;
+  }
+  .jv-engagement-text {
+    font-size: clamp(1rem, 1.05vw, 1.0625rem);
+    line-height: 1.75;
+    color: rgba(244,242,237,0.72);
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .jv-request {
+    background: var(--jv-ground);
+    padding: clamp(4rem, 10vh, 6rem) clamp(1.25rem, 6vw, 6rem) clamp(6rem, 14vh, 9rem);
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(244,242,237,0.1);
+  }
+  .jv-request-inner { max-width: 900px; margin: 0 auto; }
+  .jv-request-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.5rem;
+    margin: clamp(2.5rem, 6vh, 3.5rem) 0 0.5rem;
+  }
+  .jv-field--wide { grid-column: 1 / -1; }
+  .jv-field-label {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244,242,237,0.5);
+    margin-bottom: 0.6rem;
+  }
+  .jv-field-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(244,242,237,0.28);
+    color: var(--jv-ink);
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    padding: 0.5rem 0;
+    outline: none;
+    transition: border-color 250ms ease-out;
+  }
+  .jv-field-input::placeholder { color: rgba(244,242,237,0.28); font-style: italic; }
+  .jv-field-input:focus { border-bottom-color: var(--jv-accent); }
+  .jv-request-error {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    color: var(--jv-signal);
+    margin: 1rem 0 0;
+  }
+  .jv-request-confirm {
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    max-width: 24ch;
+    margin: 1.5rem 0 0;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 640px) {
+    .jv-request-grid { grid-template-columns: 1fr; }
+  }
+
+  .jv-colophon {
+    background: var(--jv-ground);
+    border-top: 1px solid rgba(244,242,237,0.1);
+    padding: clamp(2.5rem, 6vh, 3.5rem) clamp(1.25rem, 6vw, 6rem);
+    position: relative;
+    z-index: 2;
+  }
+  .jv-colophon-inner {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .jv-colophon-mark {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.875rem;
+    letter-spacing: 0.16em;
+  }
+  .jv-colophon-info {
+    font-size: 0.8125rem;
+    color: rgba(244,242,237,0.55);
+    max-width: 36ch;
+  }
+  .jv-colophon-info p { margin: 0 0 0.4rem; }
+  .jv-colophon-micro {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: rgba(244,242,237,0.4);
+    align-self: flex-end;
+  }
+
+  .jv-reveal { opacity: 0; }
+  .jv-reveal--rise { transform: translateY(28px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1); }
+  .jv-reveal--rise.is-visible { opacity: 1; transform: translateY(0); }
+
+  .jv-reveal--clip { clip-path: inset(0 0 0 0); transform: translateX(-16px); transition: opacity 650ms cubic-bezier(0.16,1,0.3,1), transform 650ms cubic-bezier(0.16,1,0.3,1); }
+  .jv-reveal--clip.is-visible { opacity: 1; transform: translateX(0); }
+
+  .jv-reveal--mono { letter-spacing: 0.3em; transition: opacity 600ms cubic-bezier(0.16,1,0.3,1), letter-spacing 600ms cubic-bezier(0.16,1,0.3,1); }
+  .jv-reveal--mono.is-visible { opacity: 1; letter-spacing: normal; }
+
+  .jv-reveal--fade { transition: opacity 700ms ease-out; }
+  .jv-reveal--fade.is-visible { opacity: 1; }
+
+  a, button { font: inherit; }
+</style><div class="jv-grain" aria-hidden="true"><svg width="0" height="0"><filter id="jvGrainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter></svg></div><div class="jv-progress" aria-hidden="true"><div class="jv-progress-fill" style="transform:scaleX(0)"></div></div><div class="jv-cursor-noop"></div><header class="jv-nav"><div class="jv-nav-inner"><div class="jv-nav-mark">JETAVIVA</div><div class="jv-nav-status"><span class="jv-pip" aria-hidden="true"></span><span>Opérations ouvertes · Réponse &lt; 2 h</span></div><a href="#demande" class="jv-magnetic jv-magnetic--nav"><span>Demander un vol</span></a></div></header><main><section class="jv-hero" id="hero"><div class="jv-hero-atmosphere"><div class="jv-particles" aria-hidden="true"></div><svg class="jv-blueprint" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silhouette technique d&#x27;un jet d&#x27;affaires, vue de profil, cotée"><g fill="none" stroke="#C9A96A" stroke-width="1.1" opacity="0.9"><path d="M 842 158 C 820 134 762 122 654 120 L 262 120 C 202 121 160 128 130 146 L 116 156 L 116 162 L 130 174 C 160 191 202 197 262 198 L 654 198 C 762 196 820 184 842 160 Z"></path><path d="M 182 120 L 236 40 L 260 120"></path><path d="M 144 148 L 96 142 L 100 156 L 144 158" opacity="0.55"></path><path d="M 556 196 L 486 246 L 432 246 L 498 196" opacity="0.7"></path><ellipse cx="318" cy="204" rx="52" ry="12" opacity="0.55"></ellipse><line x1="318" y1="204" x2="318" y2="198" opacity="0.4"></line><path d="M 754 128 Q 776 134 788 144" opacity="0.65"></path></g><g fill="#C9A96A" opacity="0.55"><circle cx="300" cy="152" r="4.2"></circle><circle cx="352" cy="152" r="4.2"></circle><circle cx="404" cy="152" r="4.2"></circle><circle cx="456" cy="152" r="4.2"></circle><circle cx="508" cy="152" r="4.2"></circle><circle cx="560" cy="152" r="4.2"></circle><circle cx="612" cy="152" r="4.2"></circle></g><g stroke="#7FA8C9" stroke-width="0.8" opacity="0.5"><line x1="116" y1="256" x2="842" y2="256"></line><line x1="116" y1="249" x2="116" y2="263"></line><line x1="842" y1="249" x2="842" y2="263"></line></g><text x="479" y="280" text-anchor="middle" class="jv-blueprint-label">23.4 M · 6-8 PASSAGERS</text><text x="792" y="34" text-anchor="end" class="jv-blueprint-label">F-HJVA</text><text x="792" y="52" text-anchor="end" class="jv-blueprint-label jv-blueprint-label--dim">43.6584° N · 7.2159° E</text><text x="116" y="34" class="jv-blueprint-label">FL410</text><text x="116" y="52" class="jv-blueprint-label jv-blueprint-label--dim">MACH 0.74</text></svg></div><div class="jv-hero-veil"></div><div class="jv-hero-content"><div class="jv-eyebrow jv-hero-eyebrow">Affrètement privé · Jets légers &amp; midsize</div><h1 class="jv-hero-title"><span class="jv-hero-line-wrap"><span class="jv-hero-line" style="transition-delay:0ms">Le ciel,</span></span><span class="jv-hero-line-wrap"><span class="jv-hero-line" style="transition-delay:90ms">à votre heure.</span></span></h1><p class="jv-hero-sub">Affrètement privé · Nice — Paris — Genève — toute l’Europe</p><button type="button" class="jv-magnetic jv-magnetic--hero"><span>Demander un vol</span></button></div><div class="jv-hero-scrolldown" aria-hidden="true"><span></span></div></section><div class="jv-ticker" aria-label="Destinations et temps de vol indicatifs"><div class="jv-ticker-track"><span class="jv-ticker-item">NICE → GENÈVE 0H55  ·  PARIS → LONDRES 1H10  ·  NICE → IBIZA 1H25  ·  PARIS → MILAN 1H05  ·  NICE → LONDRES 1H35  ·  PARIS → GENÈVE 0H50  ·  NICE → COURCHEVEL 0H35<!-- -->  ·  </span><span class="jv-ticker-item">NICE → GENÈVE 0H55  ·  PARIS → LONDRES 1H10  ·  NICE → IBIZA 1H25  ·  PARIS → MILAN 1H05  ·  NICE → LONDRES 1H35  ·  PARIS → GENÈVE 0H50  ·  NICE → COURCHEVEL 0H35<!-- -->  ·  </span></div></div><section class="jv-narrative" style="background-color:rgb(11, 14, 19)"><div class="jv-narrative-sticky"><div class="jv-narrative-eyebrow jv-eyebrow">Un vol, trois instants</div><div class="jv-narrative-grid"><div class="jv-narrative-text"><div class="jv-narrative-time">09:00</div><div class="jv-narrative-label">La demande</div><p class="jv-narrative-copy">Un appel, un message. Départ souhaité, nombre de passagers, destination. Notre équipe confirme la disponibilité en moins de deux heures.</p><div class="jv-narrative-meta">LFMN · NICE CÔTE D&#x27;AZUR</div></div><div class="jv-narrative-visual"><svg viewBox="0 0 800 260" class="jv-narrative-svg" aria-hidden="true"><path d="M 60 210 C 220 210 240 60 400 60 C 560 60 580 210 740 210" fill="none" stroke="#3E4C5E" stroke-width="1" opacity="0.4"></path><path d="M 60 210 C 220 210 240 60 400 60 C 560 60 580 210 740 210" fill="none" stroke="#C9A96A" stroke-width="1.6" stroke-dasharray="1" stroke-dashoffset="1"></path><circle cx="60" cy="210" r="4" fill="#F4F2ED" opacity="0.7"></circle><circle cx="740" cy="210" r="4" fill="#F4F2ED" opacity="0.7"></circle><text x="60" y="234" class="jv-narrative-svg-label">NICE</text><text x="740" y="234" text-anchor="end" class="jv-narrative-svg-label">PARIS</text><text x="400" y="42" text-anchor="middle" class="jv-narrative-svg-label jv-narrative-svg-label--dim">FL410</text></svg></div></div><div class="jv-narrative-index"><span class="jv-narrative-dot is-active"></span><span class="jv-narrative-dot"></span><span class="jv-narrative-dot"></span></div></div></section><section class="jv-fleet" id="flotte"><div class="jv-section-head"><div class="jv-eyebrow">La flotte</div><h2 class="jv-h2">Deux catégories, une seule exigence.</h2></div><div class="jv-fleet-table"><div class="jv-fleet-header"><div class="jv-fleet-cell jv-fleet-cell--category">Catégorie</div><div class="jv-fleet-cell">Passagers</div><div class="jv-fleet-cell">Autonomie</div><div class="jv-fleet-cell jv-fleet-cell--mission">Exemple de mission</div><div class="jv-fleet-cell jv-fleet-cell--example">Référence</div></div><div class="jv-reveal jv-reveal--clip jv-fleet-row-wrap" style="transition-delay:0ms"><div class="jv-fleet-row"><div class="jv-fleet-cell jv-fleet-cell--category"><span class="jv-fleet-index">0<!-- -->1</span>Léger</div><div class="jv-fleet-cell">6 – 8</div><div class="jv-fleet-cell">3 h de vol</div><div class="jv-fleet-cell jv-fleet-cell--mission">Nice → Genève → Londres dans la même journée</div><div class="jv-fleet-cell jv-fleet-cell--example">Catégorie type Phenom 300</div><div class="jv-fleet-image"><img src="https://images.unsplash.com/photo-1684838200815-36eef38f353c?w=1920&amp;q=80" alt="" loading="lazy" width="190" height="120"/></div></div></div><div class="jv-reveal jv-reveal--clip jv-fleet-row-wrap" style="transition-delay:90ms"><div class="jv-fleet-row"><div class="jv-fleet-cell jv-fleet-cell--category"><span class="jv-fleet-index">0<!-- -->2</span>Midsize</div><div class="jv-fleet-cell">8 – 10</div><div class="jv-fleet-cell">4 h 30 de vol</div><div class="jv-fleet-cell jv-fleet-cell--mission">Paris → Ibiza avec bagages complets, sans escale</div><div class="jv-fleet-cell jv-fleet-cell--example">Catégorie type Citation XLS</div><div class="jv-fleet-image"><img src="https://images.unsplash.com/photo-1758012391411-c0e0eb863c12?w=1920&amp;q=80" alt="" loading="lazy" width="190" height="120"/></div></div></div></div></section><section class="jv-emptylegs"><div class="jv-section-head jv-section-head--light"><div class="jv-eyebrow">Empty legs</div><h2 class="jv-h2">Vols de repositionnement, à prix réduit.</h2></div><div class="jv-emptylegs-list"><div class="jv-reveal jv-reveal--mono jv-emptylegs-row" style="transition-delay:0ms"><span class="jv-emptylegs-route">NICE → GENÈVE</span><span class="jv-emptylegs-date">JEU. 16 JUIL</span><span class="jv-emptylegs-price">DÈS 2 900 €</span><a href="#demande" class="jv-emptylegs-cta">Réserver ce vol →</a></div><div class="jv-reveal jv-reveal--mono jv-emptylegs-row" style="transition-delay:100ms"><span class="jv-emptylegs-route">PARIS → IBIZA</span><span class="jv-emptylegs-date">VEN. 24 JUIL</span><span class="jv-emptylegs-price">DÈS 4 100 €</span><a href="#demande" class="jv-emptylegs-cta">Réserver ce vol →</a></div><div class="jv-reveal jv-reveal--mono jv-emptylegs-row" style="transition-delay:200ms"><span class="jv-emptylegs-route">NICE → LONDRES</span><span class="jv-emptylegs-date">DIM. 26 JUIL</span><span class="jv-emptylegs-price">DÈS 3 600 €</span><a href="#demande" class="jv-emptylegs-cta">Réserver ce vol →</a></div></div></section><section class="jv-engagements"><div class="jv-engagements-inner"><div class="jv-eyebrow">Engagements</div><div class="jv-reveal jv-reveal--rise jv-engagement" style="transition-delay:0ms"><h3 class="jv-engagement-label">Sécurité</h3><p class="jv-engagement-text">Chaque vol est opéré par un transporteur certifié AOC, sélectionné après audit de sa flotte, de son équipage et de son historique. Nous n&#x27;exploitons aucun appareil : nous choisissons celui qui convient.</p></div><div class="jv-reveal jv-reveal--rise jv-engagement" style="transition-delay:120ms"><h3 class="jv-engagement-label">Discrétion</h3><p class="jv-engagement-text">Aucune mention de vos déplacements en dehors des personnes qui les organisent. Accès tarmac privé, embarquement sans file, dossiers passagers effacés à la clôture du vol.</p></div><div class="jv-reveal jv-reveal--rise jv-engagement" style="transition-delay:240ms"><h3 class="jv-engagement-label">Service</h3><p class="jv-engagement-text">Un interlocuteur unique, du premier appel à l&#x27;atterrissage. Restauration, transport au sol et demandes particulières sont traitées avant le décollage, jamais pendant.</p></div></div></section><section class="jv-request" id="demande"><div class="jv-request-inner"><div class="jv-eyebrow">Demande de vol</div><h2 class="jv-h2">Décollage possible sous trois heures.</h2><div class="jv-request-grid"><div class="jv-field"><label class="jv-field-label" for="jv-depart">Départ</label><input id="jv-depart" class="jv-field-input" type="text" placeholder="Nice, LFMN" value=""/></div><div class="jv-field"><label class="jv-field-label" for="jv-arrivee">Arrivée</label><input id="jv-arrivee" class="jv-field-input" type="text" placeholder="Paris, LFPB" value=""/></div><div class="jv-field"><label class="jv-field-label" for="jv-date">Date</label><input id="jv-date" class="jv-field-input" type="date" value=""/></div><div class="jv-field"><label class="jv-field-label" for="jv-passagers">Passagers</label><input id="jv-passagers" class="jv-field-input" type="number" min="1" max="19" placeholder="4" value=""/></div><div class="jv-field jv-field--wide"><label class="jv-field-label" for="jv-contact">Contact</label><input id="jv-contact" class="jv-field-input" type="text" placeholder="Nom, e-mail ou téléphone" value=""/></div></div><button type="button" class="jv-magnetic jv-magnetic--request"><span>Envoyer la demande</span></button></div></section></main><footer class="jv-colophon"><div class="jv-colophon-inner"><div class="jv-colophon-mark">JETAVIVA</div><div class="jv-colophon-info"><p>Jetaviva ne possède ni n’exploite d’aéronefs. Chaque vol est opéré par un transporteur tiers certifié AOC.</p><p>+33 4 93 00 00 00 · operations@jetaviva.fr</p></div><div class="jv-colophon-micro">JETAVIVA · OPÉRATIONS 24/7 · LFMN</div></div></footer></div><!--$--><!--/$--><script src="/jetaviva/_next/static/chunks/1jq4o6yq14o4c.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[39756,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"default\"]\n3:I[37457,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"default\"]\n4:I[76190,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\",\"/jetaviva/_next/static/chunks/2gwkoiq6t93p_.js\"],\"default\"]\n5:I[97367,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"OutletBoundary\"]\n6:\"$Sreact.suspense\"\n8:I[97367,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"ViewportBoundary\"]\na:I[97367,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"MetadataBoundary\"]\nc:I[68027,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"default\",1]\n:HL[\"/jetaviva/_next/static/chunks/3t597sifnmh2k.css\",\"style\"]\n:HL[\"/jetaviva/_next/static/media/03bda585a99c6450-s.p.32sris142tqlb.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/jetaviva/_next/static/media/051742360c26797e-s.p.1bkzbscqrt8rl.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/jetaviva/_next/static/media/3c7c6164b2587822-s.p.16u3vygyjnhr0.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/jetaviva/_next/static/media/f06bf9da926bae75-s.p.2874ccu1_u7jf.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",16],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/jetaviva/_next/static/chunks/3t597sifnmh2k.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"fr\",\"className\":\"fraunces_942a77e4-module__t5646a__variable instrument_sans_8857d01-module__sJEkuW__variable jetbrains_mono_a0f2aacb-module__4jAw6G__variable\",\"children\":[\"$\",\"body\",null,{\"children\":[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"$L4\",null,{}],[[\"$\",\"script\",\"script-0\",{\"src\":\"/jetaviva/_next/static/chunks/2gwkoiq6t93p_.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$L5\",null,{\"children\":[\"$\",\"$6\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@7\"}]}]]}],{},null,false,null]},null,false,null],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L8\",null,{\"children\":\"$L9\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$La\",null,{\"children\":[\"$\",\"$6\",null,{\"name\":\"Next.Metadata\",\"children\":\"$Lb\"}]}]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],false]],\"m\":\"$undefined\",\"G\":[\"$c\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/jetaviva/_next/static/chunks/3t597sifnmh2k.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"h\":null,\"s\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"ZTvw5XQBV-JwLh5PmppXK\"}\n"])</script><script>self.__next_f.push([1,"9:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script><script>self.__next_f.push([1,"d:I[27201,[\"/jetaviva/_next/static/chunks/158myu8e_yme3.js\"],\"IconMark\"]\n7:null\nb:[[\"$\",\"title\",\"0\",{\"children\":\"Jetaviva — Le ciel, à votre heure.\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Affrètement privé sur mesure au départ de la Côte d'Azur et de Paris, vers l'Europe entière. Décollage 3 heures après votre appel.\"}],[\"$\",\"link\",\"2\",{\"rel\":\"icon\",\"href\":\"/jetaviva/favicon.ico?favicon.2vob68tjqpejf.ico\",\"sizes\":\"256x256\",\"type\":\"image/x-icon\"}],[\"$\",\"$Ld\",\"3\",{}]]\n"])</script></body></html>
